@@ -9,7 +9,7 @@ This repository needs nothing from any other. The engine comes in NuGet packages
 |---|---|
 | The Blazor WebAssembly application: the pages, the console and the code of each sample on its page | `AmbesaSql.Blazor.Samples` |
 | The samples themselves, without Blazor: the database, the model and each way of talking to the engine | `AmbesaSql.Blazor.Samples.Examples` |
-| The page that loads the application in each language, with the header and the footer | `AmbesaSql.Blazor.Samples/wwwroot/index.html` and `wwwroot/es/index.html` |
+| The page that loads the application in each language, with the header, the help block and the footer | `AmbesaSql.Blazor.Samples/wwwroot/index.html` and `wwwroot/es/index.html`; `404.html` is changed by hand |
 | The only script of our own: an English page opens in Spanish when the browser is in Spanish, unless the visitor comes from one of our sites, where the language is already chosen. It stores nothing | `wwwroot/js/language.js`; each English page says its Spanish one in `data-spanish` |
 | The texts, in English and Spanish. The code, the SQL and the data are in English in both | `AmbesaSql.Blazor.Samples/Localization` |
 | The addresses of the other sites, the headers and the 404 page | `wwwroot/staticwebapp.config.json`; the pages link to `/to/...`. Azure limits this file to 20 KB |
