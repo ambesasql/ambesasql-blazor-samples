@@ -1,0 +1,35 @@
+@inject SampleSite Site
+@inject SampleText Text
+@inject ShopState Shop
+
+@* Every sample needs the database: until it exists, the page sends to the first one; once it does, the page reads its data in OnReady. *@
+@if(Exists is null)
+{
+    <p>@Text.LookingForDatabase</p>
+}
+else if(Exists == false)
+{
+    <p>@Text.DatabaseMissing <a href="@Site.AddressOf(SamplePaths.HOME)">@Text.CreateItFirst</a>.</p>
+}
+else
+{
+    @ChildContent
+}
+
+@code {
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+
+    [Parameter] public EventCallback OnReady { get; set; }
+
+    private bool? Exists;
+
+    protected override async Task OnInitializedAsync()
+    {
+        bool exists = await Shop.ExistsAsync();
+        if(exists)
+        {
+            await OnReady.InvokeAsync();
+        }
+        Exists = exists;
+    }
+}

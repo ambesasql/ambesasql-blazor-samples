@@ -1,0 +1,8 @@
+@inject SampleText Text
+
+<p><strong>@Text.Order @Order.Id</strong> · @Order.Status · @Text.Total @Order.Total.ToString("0.00")</p>
+<OrderLines Lines="Order.Lines" />
+
+@code {
+    [Parameter, EditorRequired] public Order Order { get; set; } = default!;
+}

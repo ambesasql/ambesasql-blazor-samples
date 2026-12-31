@@ -1,0 +1,13 @@
+@inject SampleText Text
+
+@* The code of the sample, as it is in the repository. *@
+<details open="@Open">
+    <summary>@Text.TheCode: @File</summary>
+    <pre class="code" tabindex="0">@SampleSources.Read(File)</pre>
+</details>
+
+@code {
+    [Parameter, EditorRequired] public string File { get; set; } = string.Empty;
+
+    [Parameter] public bool Open { get; set; }
+}

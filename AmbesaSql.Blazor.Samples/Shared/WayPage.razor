@@ -1,0 +1,77 @@
+@inject SampleText Text
+
+@* The same case by one way of talking to the engine: the products, add, change and delete one, and the orders of a customer with their lines. *@
+<NeedsShop OnReady="LoadAsync">
+    <h2>@Text.Products</h2>
+    <div class="scrolling">
+        <table class="plain">
+            <thead><tr><th>Sku</th><th>Name</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+            <tbody>
+                @foreach(Product product in Products)
+                {
+                    <tr>
+                        <td>@product.Sku</td><td>@product.Name</td><td>@product.Price.ToString("0.00")</td><td>@product.Stock</td>
+                        <td>
+                            <button @onclick="() => RaisePriceAsync(product)">+10 %</button>
+                            <button @onclick="() => DeleteAsync(product)">@Text.Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p>
+        <input @bind="NewName" placeholder="@Text.Name" aria-label="@Text.Name" />
+        <input @bind="NewPrice" placeholder="@Text.Price" aria-label="@Text.Price" type="number" step="0.01" />
+        <button @onclick="AddAsync">@Text.Add</button>
+        <span>@Message</span>
+    </p>
+    <h2>@string.Format(Text.OrdersOf, "Ana Pérez")</h2>
+    @foreach(Order order in Orders)
+    {
+        <OrderSummary Order="order" />
+    }
+    <SourceView File="@Source" Open="true" />
+</NeedsShop>
+
+@code {
+    [Parameter, EditorRequired] public IShopWay Way { get; set; } = default!;
+
+    [Parameter, EditorRequired] public string Source { get; set; } = string.Empty;
+
+    private IReadOnlyList<Product> Products = [];
+    private IReadOnlyList<Order> Orders = [];
+    private string NewName = string.Empty;
+    private decimal NewPrice = 1;
+    private string Message = string.Empty;
+
+    private async Task LoadAsync()
+    {
+        Products = await Way.ProductsAsync();
+        Orders = await Way.OrdersOfAsync(1);
+    }
+
+    private async Task AddAsync() => await TryAsync(async () =>
+    {
+        long id = await Way.AddProductAsync(new Product { Sku = "NEW-" + Guid.NewGuid().ToString("N")[..6].ToUpperInvariant(), Name = NewName, Price = NewPrice, Stock = 1 });
+        Message = string.Format(Text.Added, id);
+    });
+
+    private Task RaisePriceAsync(Product product) => TryAsync(() => Way.UpdatePriceAsync(product.Id, Math.Round(product.Price * 1.10m, 2)));
+
+    private Task DeleteAsync(Product product) => TryAsync(() => Way.DeleteProductAsync(product.Id));
+
+    // What the engine refuses (a product in an order cannot be deleted, a name is missing) is its message on the page, and in the console.
+    private async Task TryAsync(Func<Task> change)
+    {
+        try
+        {
+            await change();
+        }
+        catch(Exception refused)
+        {
+            Message = refused.Message;
+        }
+        await LoadAsync();
+    }
+}

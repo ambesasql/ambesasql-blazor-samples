@@ -1,0 +1,29 @@
+@page "/blazor/transaction"
+@page "/es/blazor/transaction"
+@inject ShopQueries Queries
+@inject SampleText Text
+
+<SampleHeading Path="@SamplePaths.TRANSACTION" />
+<NeedsShop OnReady="LoadAsync">
+    <p>@Text.GrindersInStock <strong>@Stock</strong></p>
+    <p>
+        <button @onclick="() => SellAsync(1)">@string.Format(Text.Sell, 1)</button>
+        <button @onclick="() => SellAsync(100)">@string.Format(Text.Sell, 100)</button>
+        <span>@Message</span>
+    </p>
+    <SourceView File="ShopQueries.cs" />
+</NeedsShop>
+
+@code {
+    private long Stock;
+    private string Message = string.Empty;
+
+    private async Task LoadAsync() => Stock = await Queries.StockOfAsync(4);
+
+    private async Task SellAsync(int quantity)
+    {
+        bool sold = await Queries.SellAsync(2, 4, quantity);
+        Message = string.Format(sold ? Text.Sold : Text.NotSold, quantity);
+        Stock = await Queries.StockOfAsync(4);
+    }
+}

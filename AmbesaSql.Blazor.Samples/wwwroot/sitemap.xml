@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://demo.ambesasql.com/</loc></url>
+  <url><loc>https://demo.ambesasql.com/ways/engine</loc></url>
+  <url><loc>https://demo.ambesasql.com/ways/adonet</loc></url>
+  <url><loc>https://demo.ambesasql.com/ways/dapper</loc></url>
+  <url><loc>https://demo.ambesasql.com/blazor/quickgrid</loc></url>
+  <url><loc>https://demo.ambesasql.com/blazor/master-detail</loc></url>
+  <url><loc>https://demo.ambesasql.com/blazor/search</loc></url>
+  <url><loc>https://demo.ambesasql.com/blazor/returning</loc></url>
+  <url><loc>https://demo.ambesasql.com/blazor/transaction</loc></url>
+  <url><loc>https://demo.ambesasql.com/libraries/mudblazor</loc></url>
+  <url><loc>https://demo.ambesasql.com/libraries/radzen</loc></url>
+  <url><loc>https://demo.ambesasql.com/libraries/antdesign</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/ways/engine</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/ways/adonet</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/ways/dapper</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/blazor/quickgrid</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/blazor/master-detail</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/blazor/search</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/blazor/returning</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/blazor/transaction</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/libraries/mudblazor</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/libraries/radzen</loc></url>
+  <url><loc>https://demo.ambesasql.com/es/libraries/antdesign</loc></url>
+  <url><loc>https://demo.ambesasql.com/ai/pages-en.md</loc></url>
+  <url><loc>https://demo.ambesasql.com/ai/pages-es.md</loc></url>
+</urlset>

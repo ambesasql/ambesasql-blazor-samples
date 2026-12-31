@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AmbesaSql.Blazor.Samples.Examples/AmbesaSql.Blazor.Samples.Examples.csproj" />
+  <Project Path="AmbesaSql.Blazor.Samples.LocalSite/AmbesaSql.Blazor.Samples.LocalSite.csproj" />
+  <Project Path="AmbesaSql.Blazor.Samples.SiteTests/AmbesaSql.Blazor.Samples.SiteTests.csproj" />
+  <Project Path="AmbesaSql.Blazor.Samples.Tests/AmbesaSql.Blazor.Samples.Tests.csproj" />
+  <Project Path="AmbesaSql.Blazor.Samples/AmbesaSql.Blazor.Samples.csproj" />
+</Solution>

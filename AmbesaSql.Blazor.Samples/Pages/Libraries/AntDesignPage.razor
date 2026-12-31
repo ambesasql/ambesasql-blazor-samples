@@ -1,0 +1,42 @@
+@page "/libraries/antdesign"
+@page "/es/libraries/antdesign"
+@using AntDesign
+@using AntDesign.TableModels
+@inherits LibraryCase
+
+<SampleHeading Path="@SamplePaths.ANT_DESIGN" />
+<NeedsShop OnReady="LoadAsync">
+    <Table TItem="Product" DataSource="Products" PageSize="3">
+        <PropertyColumn Property="product => product.Sku" Sortable="true" />
+        <PropertyColumn Property="product => product.Name" Sortable="true" Filterable="true" />
+        <PropertyColumn Property="product => product.Price" Sortable="true">
+            <AntDesign.InputNumber @bind-Value="context.Price" />
+        </PropertyColumn>
+        <ActionColumn>
+            <AntDesign.Button OnClick="() => SavePriceAsync(context)">@Text.Save</AntDesign.Button>
+        </ActionColumn>
+    </Table>
+    <p>@Message</p>
+    <h2>@Text.CustomersAndOrders</h2>
+    <Table TItem="Customer" DataSource="Customers" HidePagination="true" OnRowClick="ChooseRowAsync">
+        <PropertyColumn Property="customer => customer.Name" />
+        <PropertyColumn Property="customer => customer.Email" />
+        <PropertyColumn Property="customer => customer.Address!.City" Title="City" />
+    </Table>
+    @if(Chosen is not null)
+    {
+        <Table TItem="Order" DataSource="Orders" HidePagination="true">
+            <ColumnDefinitions>
+                <PropertyColumn Property="order => order.Id" Title="Order" />
+                <PropertyColumn Property="order => order.Status" />
+                <PropertyColumn Property="order => order.Total" Format="0.00" />
+            </ColumnDefinitions>
+            <ExpandTemplate><OrderLines Lines="context.Data.Lines" /></ExpandTemplate>
+        </Table>
+    }
+    <SourceView File="AntDesignPage.razor" />
+</NeedsShop>
+
+@code {
+    private Task ChooseRowAsync(RowData<Customer> row) => ChooseAsync(row.Data);
+}

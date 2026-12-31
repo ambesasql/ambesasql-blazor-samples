@@ -1,0 +1,21 @@
+@inject SampleSite Site
+@inject SampleText Text
+
+@* The title and the introduction of a page, in the language of the visitor, and its address in each one for the search engines. *@
+<PageTitle>@Page.Title | AmbesaSQL® @Text.Samples</PageTitle>
+<HeadContent>
+    <link rel="canonical" href="@PublicAddressIn(Site.Language)" />
+    <link rel="alternate" hreflang="en" href="@PublicAddressIn(SiteLanguage.English)" />
+    <link rel="alternate" hreflang="es" href="@PublicAddressIn(SiteLanguage.Spanish)" />
+    <link rel="alternate" hreflang="x-default" href="@PublicAddressIn(SiteLanguage.English)" />
+</HeadContent>
+<h1 class="headline-large">@Page.Title</h1>
+<p>@((MarkupString)Page.Introduction)</p>
+
+@code {
+    [Parameter, EditorRequired] public string Path { get; set; } = SamplePaths.HOME;
+
+    private SamplePageText Page => Text.Pages[Path];
+
+    private string PublicAddressIn(SiteLanguage language) => SampleSite.PUBLIC_ADDRESS + SampleSite.AddressOf(Path, language);
+}

@@ -1,0 +1,15 @@
+@inject SampleSite Site
+@inject SampleText Text
+
+@LinkTo(SamplePaths.HOME)
+<p class="samples-navigation-title">@Text.Ways</p>
+@foreach(string path in SamplePaths.Ways) { @LinkTo(path) }
+<p class="samples-navigation-title">@Text.BlazorAlone</p>
+@foreach(string path in SamplePaths.BlazorAlone) { @LinkTo(path) }
+<p class="samples-navigation-title">@Text.Libraries</p>
+@foreach(string path in SamplePaths.Libraries) { @LinkTo(path) }
+
+@code {
+    private RenderFragment LinkTo(string path) =>
+        @<NavLink href="@Site.AddressOf(path)" Match="NavLinkMatch.All">@Text.Pages[path].MenuName</NavLink>;
+}

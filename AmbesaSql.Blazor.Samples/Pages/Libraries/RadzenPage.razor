@@ -1,0 +1,48 @@
+@page "/libraries/radzen"
+@page "/es/libraries/radzen"
+@using Radzen
+@using Radzen.Blazor
+@inherits LibraryCase
+
+<SampleHeading Path="@SamplePaths.RADZEN" />
+<NeedsShop OnReady="LoadAsync">
+    <RadzenDataGrid @ref="Grid" TItem="Product" Data="Products" AllowSorting="true" AllowFiltering="true" AllowPaging="true" PageSize="3"
+                    EditMode="DataGridEditMode.Single" RowUpdate="SavePriceAsync">
+        <Columns>
+            <RadzenDataGridColumn TItem="Product" Property="Sku" Title="Sku" />
+            <RadzenDataGridColumn TItem="Product" Property="Name" Title="Name" />
+            <RadzenDataGridColumn TItem="Product" Property="Price" Title="Price" FormatString="{0:0.00}">
+                <EditTemplate Context="product"><RadzenNumeric @bind-Value="product.Price" /></EditTemplate>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Product" Context="product" Filterable="false" Sortable="false">
+                <Template><RadzenButton Text="@Text.Edit" Click="() => Grid!.EditRow(product)" /></Template>
+                <EditTemplate><RadzenButton Text="@Text.Save" Click="() => Grid!.UpdateRow(product)" /></EditTemplate>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+    <p>@Message</p>
+    <h2>@Text.CustomersAndOrders</h2>
+    <RadzenDataGrid TItem="Customer" Data="Customers" RowSelect="ChooseAsync" SelectionMode="DataGridSelectionMode.Single">
+        <Columns>
+            <RadzenDataGridColumn TItem="Customer" Property="Name" Title="Name" />
+            <RadzenDataGridColumn TItem="Customer" Property="Email" Title="Email" />
+            <RadzenDataGridColumn TItem="Customer" Property="Address.City" Title="City" />
+        </Columns>
+    </RadzenDataGrid>
+    @if(Chosen is not null)
+    {
+        <RadzenDataGrid TItem="Order" Data="Orders">
+            <Template Context="order"><OrderLines Lines="order.Lines" /></Template>
+            <Columns>
+                <RadzenDataGridColumn TItem="Order" Property="Id" Title="Order" />
+                <RadzenDataGridColumn TItem="Order" Property="Status" Title="Status" />
+                <RadzenDataGridColumn TItem="Order" Property="Total" Title="Total" FormatString="{0:0.00}" />
+            </Columns>
+        </RadzenDataGrid>
+    }
+    <SourceView File="RadzenPage.razor" />
+</NeedsShop>
+
+@code {
+    private RadzenDataGrid<Product>? Grid;
+}

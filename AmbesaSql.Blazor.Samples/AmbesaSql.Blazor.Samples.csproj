@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+		<NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="11.0.0" />
+		<PackageReference Include="AmbesaSql.Browser" Version="1.0.0" />
+		<PackageReference Include="MudBlazor" Version="8.6.0" />
+		<PackageReference Include="Radzen.Blazor" Version="7.0.0" />
+		<PackageReference Include="AntDesign" Version="1.4.0" />
+		<ProjectReference Include="..\AmbesaSql.Blazor.Samples.Examples\AmbesaSql.Blazor.Samples.Examples.csproj" />
+	</ItemGroup>
+
+	<!-- The code of each sample is shown on its page: SampleSources reads it from the application itself. -->
+	<ItemGroup>
+		<EmbeddedResource Include="..\AmbesaSql.Blazor.Samples.Examples\Ways\*.cs;..\AmbesaSql.Blazor.Samples.Examples\Database\ShopDatabase.cs;Pages\**\*.razor"
+		                  LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+@inherits LayoutComponentBase
+@using MudBlazor
+@inject NavigationManager Navigation
+@inject SampleText Text
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="samples">
+    <nav class="samples-navigation" aria-label="@Text.Samples"><SampleLinks /></nav>
+    <details class="samples-navigation-collapsible" @key="Navigation.Uri">
+        <summary>@Text.Samples</summary>
+        <SampleLinks />
+    </details>
+    <div class="samples-content">
+        <article>@Body</article>
+        <StatementConsole />
+    </div>
+</div>

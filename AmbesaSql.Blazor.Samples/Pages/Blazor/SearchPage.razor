@@ -1,0 +1,18 @@
+@page "/blazor/search"
+@page "/es/blazor/search"
+@inject ShopQueries Queries
+@inject SampleText Text
+
+<SampleHeading Path="@SamplePaths.SEARCH" />
+<NeedsShop>
+    <p><input @bind="Words" placeholder="@Text.Words" aria-label="@Text.Words" /> <button @onclick="SearchAsync">@Text.Search</button></p>
+    <ol>@foreach(Product product in Found) { <li><strong>@product.Name</strong>: @product.Description</li> }</ol>
+    <SourceView File="ShopQueries.cs" />
+</NeedsShop>
+
+@code {
+    private string Words = "coffee";
+    private IReadOnlyList<Product> Found = [];
+
+    private async Task SearchAsync() => Found = await Queries.SearchAsync(Words);
+}

@@ -1,0 +1,36 @@
+@page "/blazor/quickgrid"
+@page "/es/blazor/quickgrid"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject EngineWay Engine
+@inject SampleText Text
+
+<SampleHeading Path="@SamplePaths.QUICK_GRID" />
+<NeedsShop OnReady="LoadAsync">
+    <div class="framed-grid">
+        <div class="framed-grid-bar">
+            <input type="search" @bind="Filter" @bind:event="oninput" placeholder="@Text.FilterByName" aria-label="@Text.FilterByName" />
+        </div>
+        <div class="framed-grid-rows">
+            <QuickGrid Items="Filtered" Pagination="Pages">
+                <PropertyColumn Property="product => product.Sku" Sortable="true" />
+                <PropertyColumn Property="product => product.Name" Sortable="true" IsDefaultSortColumn="true" />
+                <PropertyColumn Property="product => product.Price" Format="0.00" Sortable="true" Align="Align.End" />
+                <PropertyColumn Property="product => product.Stock" Sortable="true" Align="Align.End" />
+            </QuickGrid>
+        </div>
+        <Paginator State="Pages">
+            <SummaryTemplate>@string.Format(Text.ProductsAndPage, Pages.TotalItemCount, Pages.CurrentPageIndex + 1, Pages.LastPageIndex + 1)</SummaryTemplate>
+        </Paginator>
+    </div>
+    <SourceView File="QuickGridPage.razor" />
+</NeedsShop>
+
+@code {
+    private readonly PaginationState Pages = new PaginationState { ItemsPerPage = 3 };
+    private IReadOnlyList<Product> Products = [];
+    private string Filter = string.Empty;
+
+    private IQueryable<Product> Filtered => Products.Where(product => product.Name.Contains(Filter, StringComparison.OrdinalIgnoreCase)).AsQueryable();
+
+    private async Task LoadAsync() => Products = await Engine.ProductsAsync();
+}

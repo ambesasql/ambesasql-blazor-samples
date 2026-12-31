@@ -1,0 +1,45 @@
+@page "/blazor/master-detail"
+@page "/es/blazor/master-detail"
+@inject ShopQueries Queries
+@inject EngineWay Engine
+@inject SampleText Text
+
+<SampleHeading Path="@SamplePaths.MASTER_DETAIL" />
+<NeedsShop OnReady="LoadAsync">
+    <div class="scrolling">
+        <table class="plain">
+            <thead><tr><th>Name</th><th>Email</th><th>City</th></tr></thead>
+            <tbody>
+                @foreach(Customer customer in Customers)
+                {
+                    <tr @onclick="() => ChooseAsync(customer)" class="@(customer == Chosen ? "chosen" : "to-choose")">
+                        <td>@customer.Name</td><td>@customer.Email</td><td>@customer.Address?.City</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if(Chosen is not null)
+    {
+        <h2>@string.Format(Text.OrdersOf, Chosen.Name)</h2>
+        @foreach(Order order in Orders)
+        {
+            <OrderSummary Order="order" />
+        }
+    }
+    <SourceView File="MasterDetailPage.razor" />
+</NeedsShop>
+
+@code {
+    private IReadOnlyList<Customer> Customers = [];
+    private IReadOnlyList<Order> Orders = [];
+    private Customer? Chosen;
+
+    private async Task LoadAsync() => Customers = await Queries.CustomersAsync();
+
+    private async Task ChooseAsync(Customer customer)
+    {
+        Chosen = customer;
+        Orders = await Engine.OrdersOfAsync(customer.Id);
+    }
+}

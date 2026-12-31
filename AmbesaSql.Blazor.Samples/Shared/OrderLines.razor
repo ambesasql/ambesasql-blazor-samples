@@ -1,0 +1,12 @@
+@inject SampleText Text
+
+<ul>
+    @foreach(OrderLine line in Lines)
+    {
+        <li>@line.Quantity × @line.Product?.Name @Text.At @line.Price.ToString("0.00") = @line.Subtotal.ToString("0.00")</li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<OrderLine> Lines { get; set; } = [];
+}

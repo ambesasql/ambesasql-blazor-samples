@@ -1,0 +1,51 @@
+@page "/"
+@page "/es"
+@inject AmbesaSql.Entities.Interfaces.SQL.ISqlExecutor Sql
+@inject StatementLog Log
+@inject SampleText Text
+@inject ShopState Shop
+
+<SampleHeading Path="@SamplePaths.HOME" />
+
+@for(int index = 0; index < ShopDatabase.Steps.Count; index++)
+{
+    int step = index;
+    <section>
+        <h2>@(step + 1). @Text.Steps[step].Title</h2>
+        <p>@Text.Steps[step].Explanation</p>
+        <pre class="sql" tabindex="0">@ShopDatabase.Steps[step].Sql</pre>
+        <button disabled="@(step != Done)" @onclick="() => RunAsync(step)">@string.Format(Text.RunStep, step + 1)</button>
+    </section>
+}
+@if(Done == ShopDatabase.Steps.Count)
+{
+    <p><strong>@Text.DatabaseReady</strong> @Text.EverySampleWorks</p>
+}
+<p><button @onclick="DropAsync">@Text.DeleteDatabase</button> @Message</p>
+<SourceView File="ShopDatabase.cs" />
+
+@code {
+    private int Done;
+    private string Message = string.Empty;
+
+    protected override async Task OnInitializedAsync() => Done = await Shop.ExistsAsync() ? ShopDatabase.Steps.Count : 0;
+
+    private async Task RunAsync(int step)
+    {
+        SetupStep setup = ShopDatabase.Steps[step];
+        IReadOnlyList<AmbesaSql.Entities.Sql.SqlStatementResult> results = await Log.RunAsync("Engine", setup.Sql, null, () => Sql.ExecuteAsync(setup.Sql),
+            ran => ran.FirstOrDefault(result => !result.Succeeded)?.Message ?? $"{ran.Count} statement(s)");
+        AmbesaSql.Entities.Sql.SqlStatementResult? failed = results.FirstOrDefault(result => !result.Succeeded);
+        Message = failed?.Message ?? string.Empty;
+        Done = failed is null ? step + 1 : Done;
+        Shop.Forget();
+    }
+
+    private async Task DropAsync()
+    {
+        await Log.RunAsync("Engine", ShopDatabase.DROP, null, () => Sql.ExecuteAsync(ShopDatabase.DROP), ran => ran[^1].Message);
+        Done = 0;
+        Message = Text.DatabaseDeleted;
+        Shop.Forget();
+    }
+}

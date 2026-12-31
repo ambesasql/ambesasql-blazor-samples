@@ -1,0 +1,20 @@
+@implements IDisposable
+@inject NavigationManager Navigation
+@inject SampleSite Site
+@inject SampleText Text
+
+@* The same page in the other language. With target="_top" the browser loads it whole, with the header and the footer of that language. *@
+<div class="site-language-selector" role="group" aria-label="@Text.Language">
+    <a class="@StyleOf(SiteLanguage.English)" href="@SampleSite.AddressOf(Site.CurrentPath, SiteLanguage.English)" target="_top" hreflang="en" lang="en">EN</a>
+    <a class="@StyleOf(SiteLanguage.Spanish)" href="@SampleSite.AddressOf(Site.CurrentPath, SiteLanguage.Spanish)" target="_top" hreflang="es" lang="es">ES</a>
+</div>
+
+@code {
+    protected override void OnInitialized() => Navigation.LocationChanged += Refresh;
+
+    private string StyleOf(SiteLanguage language) => language == Site.Language ? "site-language-link is-active" : "site-language-link";
+
+    private void Refresh(object? sender, LocationChangedEventArgs change) => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Navigation.LocationChanged -= Refresh;
+}

@@ -1,0 +1,44 @@
+@page "/libraries/mudblazor"
+@page "/es/libraries/mudblazor"
+@using MudBlazor
+@inherits LibraryCase
+
+<SampleHeading Path="@SamplePaths.MUD_BLAZOR" />
+<NeedsShop OnReady="LoadAsync">
+    <MudDataGrid T="Product" Items="Products" SortMode="SortMode.Single" Filterable="true" ReadOnly="false" EditMode="DataGridEditMode.Cell"
+                 CommittedItemChanges="SavePriceAsync" RowsPerPage="3">
+        <Columns>
+            <PropertyColumn Property="product => product.Sku" Editable="false" />
+            <PropertyColumn Property="product => product.Name" Editable="false" />
+            <PropertyColumn Property="product => product.Price" Format="0.00" />
+            <PropertyColumn Property="product => product.Stock" Editable="false" />
+        </Columns>
+        <PagerContent><MudDataGridPager T="Product" /></PagerContent>
+    </MudDataGrid>
+    <p>@Message</p>
+    <h2>@Text.CustomersAndOrders</h2>
+    <MudDataGrid T="Customer" Items="Customers" RowClick="ChooseRowAsync" Hover="true">
+        <Columns>
+            <PropertyColumn Property="customer => customer.Name" />
+            <PropertyColumn Property="customer => customer.Email" />
+            <PropertyColumn Property="customer => customer.Address!.City" Title="City" />
+        </Columns>
+    </MudDataGrid>
+    @if(Chosen is not null)
+    {
+        <MudDataGrid T="Order" Items="Orders">
+            <Columns>
+                <HierarchyColumn T="Order" />
+                <PropertyColumn Property="order => order.Id" Title="Order" />
+                <PropertyColumn Property="order => order.Status" />
+                <PropertyColumn Property="order => order.Total" Format="0.00" />
+            </Columns>
+            <ChildRowContent><OrderLines Lines="context.Item.Lines" /></ChildRowContent>
+        </MudDataGrid>
+    }
+    <SourceView File="MudBlazorPage.razor" />
+</NeedsShop>
+
+@code {
+    private Task ChooseRowAsync(DataGridRowClickEventArgs<Customer> row) => ChooseAsync(row.Item);
+}

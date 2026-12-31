@@ -1,0 +1,27 @@
+@implements IDisposable
+@inject StatementLog Log
+@inject SampleText Text
+
+@* Every statement the pages send to the engine, the last one first: its SQL, its parameters, the time it took and what it gave. Only our numbers. *@
+<section class="console" aria-label="@Text.Console" tabindex="0">
+    <div class="console-bar"><span>@Text.Console</span><button @onclick="Log.Clear">@Text.Clear</button></div>
+    @foreach(StatementEntry entry in Log.Latest())
+    {
+        <div class="@(entry.Failed ? "failed" : string.Empty)">
+            <span class="meta">@entry.At.ToString("HH:mm:ss") · @entry.Way · @($"{entry.Elapsed.TotalMilliseconds:0.0} ms") · @entry.Outcome</span>
+            <pre>@entry.Sql</pre>
+            @if(entry.Parameters.Length > 0)
+            {
+                <span class="meta">@Text.Parameters: @entry.Parameters</span>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    protected override void OnInitialized() => Log.Changed += Refresh;
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Log.Changed -= Refresh;
+}

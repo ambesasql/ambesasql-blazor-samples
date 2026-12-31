@@ -1,0 +1,29 @@
+name: Publish
+
+# Temporary: only by hand until the AmbesaSQL packages are on nuget.org. Then, also on every push to main.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet publish AmbesaSql.Blazor.Samples -c Release -o published
+      - run: dotnet test AmbesaSql.Blazor.Samples.slnx --filter "Category!=Browser"
+        env:
+          SAMPLES_PUBLISHED_FOLDER: ${{ github.workspace }}/published/wwwroot
+      - run: dotnet run --project AmbesaSql.Blazor.Samples.LocalSite -- markdown "${{ github.workspace }}/published/wwwroot"
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: published/wwwroot
+          skip_app_build: true
+          skip_api_build: true

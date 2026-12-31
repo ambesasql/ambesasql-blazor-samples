@@ -1,0 +1,20 @@
+@page "/blazor/returning"
+@page "/es/blazor/returning"
+@inject ShopQueries Queries
+@inject SampleText Text
+
+<SampleHeading Path="@SamplePaths.RETURNING" />
+<NeedsShop>
+    <p><button @onclick="PlaceAsync">@Text.OrderTwoMugs</button></p>
+    @if(Placed is not null)
+    {
+        <p>@Text.Order <strong>@Placed.Id</strong>, @Text.Total <strong>@Placed.Total.ToString("0.00")</strong>, @Text.Lines @string.Join(", ", Placed.LineIds).</p>
+    }
+    <SourceView File="ShopQueries.cs" />
+</NeedsShop>
+
+@code {
+    private PlacedOrder? Placed;
+
+    private async Task PlaceAsync() => Placed = await Queries.PlaceOrderAsync(2, 3, 2);
+}
