@@ -83,7 +83,7 @@ and WebAssembly cannot open TCP connections; both are for .NET applications outs
 ## Publishing
 
 Each push to the main branch publishes the application, runs over the result the tests that need no browser and uploads it to Azure Static Web Apps
-(`.github/workflows/publish.yml`). The repository needs the secret `AZURE_STATIC_WEB_APPS_API_TOKEN`, the deployment token of the Static Web App.
+(`.github/workflows/publish.yml`). The repository needs the secret `AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_MUD_06EC75E10`, the deployment token of the Static Web App, which Azure created.
 
 ## License
 
