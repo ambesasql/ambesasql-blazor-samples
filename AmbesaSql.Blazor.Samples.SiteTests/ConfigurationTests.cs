@@ -64,14 +64,17 @@ public sealed class ConfigurationTests(RunningSite site) : IClassFixture<Running
         Assert.Equal(SitePages.All.Count() + LocalSite.MarkdownPages.MarkdownFile.Paths.Count, sitemap.Split("<loc>").Length - 1);
     }
 
-    /// <summary>Remove this test with the header on the day of the launch.</summary>
-    [Fact]
-    public async Task Search_engines_are_told_not_to_index_it_and_can_read_that()
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/es/")]
+    public async Task Search_engines_can_index_every_page(string path)
     {
-        HttpResponseMessage page = await site.Client.GetAsync("/es/");
+        HttpResponseMessage page = await site.Client.GetAsync(path);
+        string html = await page.Content.ReadAsStringAsync();
         string robots = await site.Client.GetStringAsync("/robots.txt");
 
-        Assert.Equal("noindex", page.Headers.GetValues("X-Robots-Tag").Single());
+        Assert.False(page.Headers.Contains("X-Robots-Tag"));
+        Assert.DoesNotContain("noindex", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Disallow", robots);
     }
 
