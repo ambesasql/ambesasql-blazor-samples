@@ -1,7 +1,8 @@
 name: Publish
 
-# Temporary: only by hand until the AmbesaSQL packages are on nuget.org. Then, also on every push to main.
 on:
+  push:
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:

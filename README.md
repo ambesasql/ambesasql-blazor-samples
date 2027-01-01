@@ -53,8 +53,7 @@ SAMPLES_PUBLISHED_FOLDER=<full path of published/wwwroot> dotnet test
 ## The packages
 
 `AmbesaSql.Browser`, the engine for the browser in one package (`AddAmbesaSql(options => options.UseBrowser())`), `AmbesaSql.Data`,
-`AmbesaSql.Data.Embedded` and `AmbesaSql.Dapper`. They come from nuget.org since the launch; before it, a folder with them has to be added as a
-source in a `nuget.config` above this one.
+`AmbesaSql.Data.Embedded` and `AmbesaSql.Dapper`. They come from nuget.org.
 
 ## What the browser allows
 
